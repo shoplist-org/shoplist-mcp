@@ -29,7 +29,7 @@
 | ![Claude Code](docs/images/clients/claude-code.svg) | [Claude Code](#claude-code) | `/plugin marketplace add shoplist-org/shoplist-mcp` |
 | ![Codex](docs/images/clients/codex.svg) | [Codex](#codex) | `codex plugin marketplace add shoplist-org/shoplist-mcp` |
 | ![Cursor](docs/images/clients/cursor.svg) | [Cursor](#cursor) | MCP server and `npx skills add` |
-| ![VS Code and GitHub Copilot](docs/images/clients/copilot.svg) | [VS Code and GitHub Copilot](#vs-code-and-github-copilot) | Install Plugin from Source |
+| ![VS Code and GitHub Copilot](docs/images/clients/copilot.svg) | [VS Code and GitHub Copilot](#vs-code-and-github-copilot) | Plugin marketplace `shoplist-org/shoplist-mcp` |
 | ![Claude](docs/images/clients/claude.svg) | [Claude](#claude) | Custom connector |
 | ![ChatGPT](docs/images/clients/chatgpt.svg) | [ChatGPT](#chatgpt) | Custom app |
 | ![Skills CLI](docs/images/clients/skills-cli.svg) | [Any agent with skills](#any-agent-with-skills) | `npx skills add shoplist-org/shoplist-mcp` |
@@ -95,7 +95,7 @@ npx skills add shoplist-org/shoplist-mcp -a cursor
 
 ### VS Code and GitHub Copilot
 
-Run **Chat: Install Plugin from Source** from the Command Palette and enter `https://github.com/shoplist-org/shoplist-mcp`. VS Code adds the MCP server and the skills. Sign in to Shoplist when it asks.
+Agent plugins in VS Code read this repository as a plugin marketplace. In the Chat Customizations editor, open **Plugins**, choose **Configure Marketplaces**, then **Add Marketplace**, and enter `shoplist-org/shoplist-mcp`. Install **Shoplist** from the list and sign in when VS Code asks.
 
 To add only the MCP server, put this in `.vscode/mcp.json` or your user MCP configuration:
 
@@ -141,12 +141,12 @@ Shoplist uses OAuth 2.1 with PKCE. Clients can identify themselves with a Client
 
 | Skill | Use it to |
 | --- | --- |
-| [`shoplist`](skills/shoplist/SKILL.md) | Check the connection, see what Shoplist can do, and route any Shopify market question to the right tool |
-| [`find-shopify-stores-by-app`](skills/find-shopify-stores-by-app/SKILL.md) | List or count the stores that run an app, filtered by country, category, other apps or Shopify Plus |
-| [`track-shopify-app-installs`](skills/track-shopify-app-installs/SKILL.md) | See the stores that just installed or removed an app, newest first |
-| [`research-shopify-app`](skills/research-shopify-app/SKILL.md) | Read one app's profile, footprint, rank, reviews, pricing changes and alternatives |
-| [`enrich-shopify-domains`](skills/enrich-shopify-domains/SKILL.md) | Turn a list of domains into store profiles and detected apps |
-| [`shopify-app-charts`](skills/shopify-app-charts/SKILL.md) | Read the weekly Shopify App Charts and category trends |
+| [`shoplist`](plugins/shoplist/skills/shoplist/SKILL.md) | Check the connection, see what Shoplist can do, and route any Shopify market question to the right tool |
+| [`find-shopify-stores-by-app`](plugins/shoplist/skills/find-shopify-stores-by-app/SKILL.md) | List or count the stores that run an app, filtered by country, category, other apps or Shopify Plus |
+| [`track-shopify-app-installs`](plugins/shoplist/skills/track-shopify-app-installs/SKILL.md) | See the stores that just installed or removed an app, newest first |
+| [`research-shopify-app`](plugins/shoplist/skills/research-shopify-app/SKILL.md) | Read one app's profile, footprint, rank, reviews, pricing changes and alternatives |
+| [`enrich-shopify-domains`](plugins/shoplist/skills/enrich-shopify-domains/SKILL.md) | Turn a list of domains into store profiles and detected apps |
+| [`shopify-app-charts`](plugins/shoplist/skills/shopify-app-charts/SKILL.md) | Read the weekly Shopify App Charts and category trends |
 
 ## Tools
 
@@ -181,13 +181,15 @@ Read the [privacy policy](https://shoplist.co/privacy) and the [terms](https://s
 
 | Path | For |
 | --- | --- |
-| `skills/` | The skills, in the open [Agent Skills](https://agentskills.io) format |
-| `plugin.json`, `mcp.json` | The [Agent Plugins](https://agent-plugins.org) manifest and server, read by ChatGPT and Codex, Cursor, VS Code, GitHub Copilot and others |
-| `.claude-plugin/`, `.mcp.json` | The Claude Code plugin and marketplace |
-| `.codex-plugin/`, `.agents/plugins/` | The Codex plugin and marketplace |
-| `.github/plugin/manifest.json` | The one place the name, version, description and server address are written |
+| `plugins/shoplist/` | The plugin: nothing but manifests, Markdown skills and an icon |
+| `plugins/shoplist/skills/` | The skills, in the open [Agent Skills](https://agentskills.io) format |
+| `plugins/shoplist/plugin.json`, `mcp.json` | The [Agent Plugins](https://agent-plugins.org) manifest and server, read by Codex, Cursor, VS Code, GitHub Copilot and others |
+| `plugins/shoplist/.claude-plugin/`, `.mcp.json` | The Claude Code plugin |
+| `.claude-plugin/marketplace.json` | The marketplace for Claude Code and VS Code |
+| `.agents/plugins/marketplace.json` | The marketplace for Codex |
+| `scripts/manifest.json` | The one place the name, version, description and server address are written |
 
-Every manifest is generated. To change one, edit `.github/plugin/manifest.json`, then run `node .github/plugin/build.mjs`.
+Every manifest is generated. To change one, edit `scripts/manifest.json`, then run `node scripts/build.mjs`.
 
 ## Support
 

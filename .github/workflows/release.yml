@@ -1,6 +1,6 @@
 name: Release
 
-# Publishes a GitHub release the first time a version in .github/plugin/manifest.json
+# Publishes a GitHub release the first time a version in scripts/manifest.json
 # reaches main. Each release carries one zip per skill, for upload to Claude,
 # and shoplist-skills.zip with all of them.
 
@@ -27,10 +27,10 @@ jobs:
         with:
           node-version: 22
       - name: Check manifests and skills
-        run: node .github/plugin/build.mjs --check
+        run: node scripts/build.mjs --check
       - name: Read the version
         id: version
-        run: echo "tag=v$(node -p "require('./.github/plugin/manifest.json').version")" >> "$GITHUB_OUTPUT"
+        run: echo "tag=v$(node -p "require('./scripts/manifest.json').version")" >> "$GITHUB_OUTPUT"
       - name: Release if this version is new
         env:
           TAG: ${{ steps.version.outputs.tag }}
@@ -41,13 +41,13 @@ jobs:
             exit 0
           fi
           mkdir dist
-          cd skills
+          cd plugins/shoplist/skills
           for skill in */; do
             skill=${skill%/}
-            zip -qr "../dist/$skill.zip" "$skill"
+            zip -qr "$GITHUB_WORKSPACE/dist/$skill.zip" "$skill"
           done
-          zip -qr ../dist/shoplist-skills.zip .
-          cd ../dist
+          zip -qr "$GITHUB_WORKSPACE/dist/shoplist-skills.zip" .
+          cd "$GITHUB_WORKSPACE/dist"
           sha256sum *.zip > SHA256SUMS
           gh release create "$TAG" *.zip SHA256SUMS \
             --target "$GITHUB_SHA" \

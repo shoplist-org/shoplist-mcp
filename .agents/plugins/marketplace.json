@@ -8,7 +8,7 @@
             "name": "shoplist",
             "source": {
                 "source": "local",
-                "path": "./"
+                "path": "./plugins/shoplist"
             },
             "policy": {
                 "installation": "AVAILABLE",
