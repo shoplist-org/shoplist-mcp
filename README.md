@@ -1,67 +1,198 @@
-# Shoplist MCP server
+![Shoplist](docs/images/shoplist-icon.svg)
 
-**Find every Shopify store running any app, see who just added or dropped it, and track every Shopify app's momentum — from your AI assistant.**
+# Shoplist for AI agents
 
-Shoplist is a hosted remote MCP server for Shopify market intelligence. Ask in plain language and get real answers from Shoplist's own dataset of Shopify stores and Shopify App Store apps:
+**Find every Shopify store running any app, see who just installed or dropped it, and track any Shopify app's momentum, from the agent you already use.**
 
-- "Which US fashion stores installed Klaviyo in the last 30 days?"
-- "How many Shopify stores in Germany use Recharge?"
-- "Show me the fastest-growing apps in the reviews category this month."
+[Shoplist](https://shoplist.co) is Shopify store and app intelligence, built on its own dataset of more than 2 million Shopify stores and the public Shopify App Store. This repository is the official Shoplist plugin for AI agents. It holds:
+
+- the connection to Shoplist's hosted **MCP server**,
+- six **skills** that teach an agent how to use it well, and
+- the **marketplace** files that install both in one step.
+
+[Website](https://shoplist.co) · [Docs](https://shoplist.co/docs/mcp-setup) · [Pricing](https://shoplist.co/pricing) · [Create a free account](https://app.shoplist.co/sign-up?utm_source=github&utm_medium=referral&utm_campaign=agent-plugin)
+
+## What you can ask
+
+- "Find Shopify stores in the United States that use Klaviyo but not Yotpo."
+- "How many Shopify stores run Recharge?"
+- "Which stores installed Privy this week? Which ones dropped it?"
+- "What apps does allbirds.com use?"
 - "Enrich these 50 domains and tell me which apps each store runs."
+- "Show this week's top Shopify app gainers in email marketing."
+- "How is the Privy app doing? Who are its alternatives?"
 
-| | |
-|---|---|
-| Endpoint | `https://app.shoplist.co/api/mcp` |
-| Transport | Streamable HTTP |
-| Auth | OAuth 2.1 with PKCE (S256). Client ID Metadata Documents and Dynamic Client Registration are both supported. |
-| Registry name | `co.shoplist/shoplist` |
-| Docs | https://shoplist.co/docs/mcp-setup |
+## Install
 
-This repository holds documentation only. The server is hosted by Shoplist; there is nothing to install or run.
+| | Client | Install |
+| --- | --- | --- |
+| ![Claude Code](docs/images/clients/claude-code.svg) | [Claude Code](#claude-code) | `/plugin marketplace add shoplist-org/shoplist-mcp` |
+| ![Codex](docs/images/clients/codex.svg) | [Codex](#codex) | `codex plugin marketplace add shoplist-org/shoplist-mcp` |
+| ![Cursor](docs/images/clients/cursor.svg) | [Cursor](#cursor) | MCP server and `npx skills add` |
+| ![VS Code and GitHub Copilot](docs/images/clients/copilot.svg) | [VS Code and GitHub Copilot](#vs-code-and-github-copilot) | Install Plugin from Source |
+| ![Claude](docs/images/clients/claude.svg) | [Claude](#claude) | Custom connector |
+| ![ChatGPT](docs/images/clients/chatgpt.svg) | [ChatGPT](#chatgpt) | Custom app |
+| ![Skills CLI](docs/images/clients/skills-cli.svg) | [Any agent with skills](#any-agent-with-skills) | `npx skills add shoplist-org/shoplist-mcp` |
+| ![Model Context Protocol](docs/images/clients/mcp.svg) | [Any MCP client](#any-mcp-client) | `https://app.shoplist.co/api/mcp` |
 
-## Connect
+You need a Shoplist account. The free plan works, with no card. Every client signs you in to Shoplist in the browser with OAuth, so there is no API key to copy.
 
-**VS Code / GitHub Copilot.** Add to `.vscode/mcp.json` (or your user MCP config):
+### Claude Code
+
+Add the marketplace and install the plugin. It connects the MCP server and adds the skills.
+
+```
+/plugin marketplace add shoplist-org/shoplist-mcp
+/plugin install shoplist@shoplist
+```
+
+Then run `/mcp`, choose **shoplist** and sign in to Shoplist.
+
+On Claude Code 2.1.275 or later, one line does both steps:
+
+```
+/plugin install shoplist --marketplace shoplist-org/shoplist-mcp
+```
+
+To add only the MCP server, without the skills:
+
+```bash
+claude mcp add --transport http shoplist https://app.shoplist.co/api/mcp
+```
+
+### Codex
+
+```bash
+codex plugin marketplace add shoplist-org/shoplist-mcp
+codex plugin add shoplist@shoplist
+```
+
+Or open Codex, run `/plugins`, and install **Shoplist** from the Shoplist marketplace. Sign in to Shoplist when Codex asks.
+
+To add only the MCP server, without the skills:
+
+```bash
+codex mcp add shoplist --url https://app.shoplist.co/api/mcp
+```
+
+### Cursor
+
+Add the server to `~/.cursor/mcp.json`, then sign in to Shoplist when Cursor asks:
 
 ```json
 {
-  "servers": {
-    "shoplist": {
-      "type": "http",
-      "url": "https://app.shoplist.co/api/mcp"
-    }
+  "mcpServers": {
+    "shoplist": { "url": "https://app.shoplist.co/api/mcp" }
   }
 }
 ```
 
-Start the server, sign in to Shoplist in the browser window that opens, and approve the scopes.
+Add the skills with the skills CLI:
 
-**Claude.** Add a custom connector with the server URL `https://app.shoplist.co/api/mcp`, connect, and sign in to Shoplist.
+```bash
+npx skills add shoplist-org/shoplist-mcp -a cursor
+```
 
-**ChatGPT.** In developer mode, add a custom app with the MCP server URL `https://app.shoplist.co/api/mcp`, connect, and sign in to Shoplist.
+### VS Code and GitHub Copilot
 
-**Any other MCP client.** Add a remote server with Streamable HTTP and the same URL. The client discovers auth from the [protected resource metadata](https://app.shoplist.co/.well-known/oauth-protected-resource/api/mcp).
+Run **Chat: Install Plugin from Source** from the Command Palette and enter `https://github.com/shoplist-org/shoplist-mcp`. VS Code adds the MCP server and the skills. Sign in to Shoplist when it asks.
 
-You need a Shoplist account on a team. The free plan works.
+To add only the MCP server, put this in `.vscode/mcp.json` or your user MCP configuration:
+
+```json
+{
+  "servers": {
+    "shoplist": { "type": "http", "url": "https://app.shoplist.co/api/mcp" }
+  }
+}
+```
+
+### Claude
+
+In Claude on the web or the desktop app, open **Settings**, then **Connectors**, and choose **Add custom connector**. Enter `https://app.shoplist.co/api/mcp`, connect, and sign in to Shoplist.
+
+To add the skills, download the skill zips from the [latest release](https://github.com/shoplist-org/shoplist-mcp/releases/latest) and upload each one under **Settings**, then **Capabilities**, then **Skills**.
+
+### ChatGPT
+
+In developer mode, add a custom app with the MCP server URL `https://app.shoplist.co/api/mcp`, connect, and sign in to Shoplist.
+
+### Any agent with skills
+
+The [skills CLI](https://skills.sh) installs the Shoplist skills into Claude Code, Codex, Cursor, Windsurf, Gemini and other agents that read Agent Skills:
+
+```bash
+npx skills add shoplist-org/shoplist-mcp
+```
+
+Pick single skills with `--skill`, for example `--skill find-shopify-stores-by-app`. The skills call Shoplist's MCP tools, so add the MCP server to the same agent. To copy the skills by hand instead, unzip [`shoplist-skills.zip`](https://github.com/shoplist-org/shoplist-mcp/releases/latest/download/shoplist-skills.zip) into your agent's skills folder.
+
+### Any MCP client
+
+Add a remote server with Streamable HTTP:
+
+```
+https://app.shoplist.co/api/mcp
+```
+
+Shoplist uses OAuth 2.1 with PKCE. Clients can identify themselves with a Client ID Metadata Document or with Dynamic Client Registration, and discover the rest from the [protected resource metadata](https://app.shoplist.co/.well-known/oauth-protected-resource/api/mcp). Shoplist is listed in the official MCP Registry as `co.shoplist/shoplist`.
+
+## Skills
+
+| Skill | Use it to |
+| --- | --- |
+| [`shoplist`](skills/shoplist/SKILL.md) | Check the connection, see what Shoplist can do, and route any Shopify market question to the right tool |
+| [`find-shopify-stores-by-app`](skills/find-shopify-stores-by-app/SKILL.md) | List or count the stores that run an app, filtered by country, category, other apps or Shopify Plus |
+| [`track-shopify-app-installs`](skills/track-shopify-app-installs/SKILL.md) | See the stores that just installed or removed an app, newest first |
+| [`research-shopify-app`](skills/research-shopify-app/SKILL.md) | Read one app's profile, footprint, rank, reviews, pricing changes and alternatives |
+| [`enrich-shopify-domains`](skills/enrich-shopify-domains/SKILL.md) | Turn a list of domains into store profiles and detected apps |
+| [`shopify-app-charts`](skills/shopify-app-charts/SKILL.md) | Read the weekly Shopify App Charts and category trends |
 
 ## Tools
 
-Read tools advertise `readOnlyHint: true`. Contact reveals and changes to follows and watches ask you to approve the exact action in Shoplist first.
+The MCP server exposes read tools for stores, apps, charts, saved lists and usage. Read tools advertise `readOnlyHint: true`.
 
 | Scope | What it unlocks | Tools |
-|---|---|---|
+| --- | --- | --- |
 | `stores:read` | Search, count and enrich Shopify stores | `search_shopify_stores`, `count_shopify_stores`, `get_shopify_store`, `enrich_shopify_domains`, `list_taxonomy`, `list_shopify_app_movements` |
-| `apps:read` | Shopify App Store profiles, metrics, trends and signals | `get_shopify_app_profile`, `get_shopify_app_changes`, `get_shopify_app_metrics`, `get_shopify_app_footprint_history`, `get_shopify_app_trends`, `browse_shopify_apps`, `list_shopify_app_taxonomy`, `lookup_shopify_app_listing`, `get_shopify_app_audience`, `get_shopify_app_category_rank_history`, `get_shopify_app_landscape`, `get_shopify_app_chart`, `get_shopify_app_signals`, `explain_shopify_app_signal_day`, `get_shopify_category_signals`, `open_shoplist_research` |
+| `apps:read` | Shopify App Store profiles, metrics, trends and charts | `get_shopify_app_profile`, `get_shopify_app_signals`, `get_shopify_app_metrics`, `get_shopify_app_trends`, `get_shopify_app_changes`, `get_shopify_app_landscape`, `get_shopify_app_audience`, `get_shopify_app_footprint_history`, `get_shopify_app_category_rank_history`, `get_shopify_app_chart`, `get_shopify_category_signals`, `explain_shopify_app_signal_day`, `browse_shopify_apps`, `list_shopify_app_taxonomy`, `lookup_shopify_app_listing`, `open_shoplist_research` |
 | `lists:read` | Your saved lists | `list_saved_lists`, `get_saved_list` |
 | `contacts:search` | Masked contact previews for stores your team unlocked | `search_shopify_contacts` |
 | `contacts:reveal` | Reveal contacts you approve in Shoplist | `reveal_contacts` |
 | `usage:read` | Plan and usage | `get_usage` |
-| `notifications:write` | Follow stores, watch app categories (approved per change) | `set_shopify_follow_level`, `watch_shopify_app_category`, `schedule_shopify_ai_report` |
+| `notifications:write` | Follow stores and watch app categories, approved per change | `set_shopify_follow_level`, `watch_shopify_app_category` |
 
-## Pricing and limits
+## Plans and limits
 
-Every Shoplist plan includes MCP and API access. Store results count against your plan's unique-store allowance once per billing period; counts, taxonomy and app research do not. See https://shoplist.co/pricing.
+Every Shoplist plan includes the MCP connector, and the free plan stays free. A store search or count from a connected agent uses one credit. What you can read depends on your plan, and you can ask your agent for your Shoplist usage at any time. See [pricing](https://shoplist.co/pricing).
+
+Shoplist reads its own dataset of observed stores and apps. Counts are observed store records, not a census of every Shopify store, and detections can lag real changes. Shoplist has no revenue estimates or advertising data.
+
+## Privacy and control
+
+- You choose what each client can access when you sign in, and you can disconnect a client at any time in [Shoplist MCP settings](https://app.shoplist.co/login?returnTo=%2Fsettings%2Fmcp&utm_source=github&utm_medium=referral).
+- Revealing contact details and changing a follow or a watch each wait for your approval on a Shoplist page. An agent cannot approve for you.
+- Shoplist sends no email or other outreach and changes nothing on a Shopify store.
+- This plugin runs no code on your machine. It has no hooks, scripts or local servers: only a server address and Markdown skills.
+
+Read the [privacy policy](https://shoplist.co/privacy) and the [terms](https://shoplist.co/terms).
+
+## What is in this repository
+
+| Path | For |
+| --- | --- |
+| `skills/` | The skills, in the open [Agent Skills](https://agentskills.io) format |
+| `plugin.json`, `mcp.json` | The [Agent Plugins](https://agent-plugins.org) manifest and server, read by ChatGPT and Codex, Cursor, VS Code, GitHub Copilot and others |
+| `.claude-plugin/`, `.mcp.json` | The Claude Code plugin and marketplace |
+| `.codex-plugin/`, `.agents/plugins/` | The Codex plugin and marketplace |
+| `scripts/manifest.json` | The one place the name, version, description and server address are written |
+
+Every manifest is generated. To change one, edit `scripts/manifest.json`, then run `node scripts/build.mjs`.
 
 ## Support
 
-support@shoplist.co · https://shoplist.co/docs
+Email [support@shoplist.co](mailto:support@shoplist.co) or open an issue in this repository. Setup guides are in the [Shoplist docs](https://shoplist.co/docs/mcp-setup).
+
+## License
+
+The files in this repository are released under the [MIT License](LICENSE). Use of the Shoplist service is covered by the [Shoplist terms](https://shoplist.co/terms).

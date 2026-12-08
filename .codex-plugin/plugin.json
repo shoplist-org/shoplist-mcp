@@ -1,0 +1,51 @@
+{
+    "name": "shoplist",
+    "version": "2.5.0",
+    "description": "Shopify store and app intelligence: find the stores running any app, see who just installed or dropped it, and research any app's rank, reviews, pricing and momentum.",
+    "author": {
+        "name": "Shoplist",
+        "email": "support@shoplist.co",
+        "url": "https://shoplist.co"
+    },
+    "homepage": "https://shoplist.co",
+    "repository": "https://github.com/shoplist-org/shoplist-mcp",
+    "license": "MIT",
+    "keywords": [
+        "shopify",
+        "shopify apps",
+        "stores",
+        "app intelligence",
+        "prospecting",
+        "market research",
+        "ecommerce"
+    ],
+    "skills": "./skills/",
+    "mcpServers": "./.codex-plugin/mcp.json",
+    "interface": {
+        "displayName": "Shoplist",
+        "shortDescription": "Shopify store and app research",
+        "longDescription": "Shoplist brings Shopify store and app research into your agent. Ask about any Shopify app or store and get answers from Shoplist's own dataset of more than 2 million Shopify stores and the public Shopify App Store.\n\nFind stores by the apps they run. Search stores by installed app, category, country and catalog size, get an exact count of the stores running an app, and look up as many as 20 domains at once to see each store's detected apps.\n\nSee who is installing and removing an app. List the stores behind an app's recent installs and uninstalls, newest first, and read its 28-day adds, removals and net change.\n\nResearch any app. Read an app's profile, the number of stores running it, its App Store category rank history, review trends, recorded pricing and listing changes, alternatives and co-installed apps, plus the weekly Shopify App Charts.\n\nWork with your Shoplist workspace. Reopen your saved lists and find people at stores your team has already unlocked. Revealing contact details waits for your approval on a Shoplist page first.\n\nWho it's for: Shopify app developers, agencies and ecommerce software teams researching the Shopify market.\n\nWhat you need: a Shoplist account. What you can read depends on your Shoplist account, and you can ask for your current usage at any time.\n\nLimits: Shoplist reads its own dataset of observed stores and apps. Counts are observed store records, not a census of every Shopify store, and detections can lag real changes. Shoplist has no revenue estimates or advertising data, sends no email or other outreach, and changes nothing on a Shopify store.",
+        "developerName": "Shoplist",
+        "category": "Data & Analytics",
+        "capabilities": [
+            "Search and count Shopify stores by the apps they run",
+            "Look up a store's detected apps and enrich domains",
+            "Research Shopify App Store apps, charts and trends",
+            "List the stores behind app installs and uninstalls",
+            "Read your saved lists",
+            "Reveal contacts at unlocked stores after your approval"
+        ],
+        "websiteURL": "https://shoplist.co",
+        "supportURL": "https://shoplist.co/contact",
+        "privacyPolicyURL": "https://shoplist.co/privacy",
+        "termsOfServiceURL": "https://shoplist.co/terms",
+        "defaultPrompt": [
+            "Find Shopify stores using Klaviyo.",
+            "Which stores installed Privy this week?",
+            "Show this week's top Shopify app gainers."
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png",
+        "brandColor": "#101113"
+    }
+}

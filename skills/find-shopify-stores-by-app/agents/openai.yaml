@@ -1,0 +1,4 @@
+interface:
+    display_name: 'Find stores by app'
+    short_description: 'Find or count Shopify stores running an app'
+    default_prompt: 'Find Shopify stores using Klaviyo.'

@@ -1,0 +1,4 @@
+interface:
+    display_name: 'Track app installs'
+    short_description: 'Stores that just installed or removed an app'
+    default_prompt: 'Which stores installed Privy this week?'

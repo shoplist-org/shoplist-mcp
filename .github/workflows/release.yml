@@ -1,0 +1,56 @@
+name: Release
+
+# Publishes a GitHub release the first time a version in scripts/manifest.json
+# reaches main. Each release carries one zip per skill, for upload to Claude,
+# and shoplist-skills.zip with all of them.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check manifests and skills
+        run: node scripts/build.mjs --check
+      - name: Read the version
+        id: version
+        run: echo "tag=v$(node -p "require('./scripts/manifest.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Release if this version is new
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "$TAG is already released."
+            exit 0
+          fi
+          mkdir dist
+          cd skills
+          for skill in */; do
+            skill=${skill%/}
+            zip -qr "../dist/$skill.zip" "$skill"
+          done
+          zip -qr ../dist/shoplist-skills.zip .
+          cd ../dist
+          sha256sum *.zip > SHA256SUMS
+          gh release create "$TAG" *.zip SHA256SUMS \
+            --target "$GITHUB_SHA" \
+            --title "Shoplist plugin $TAG" \
+            --generate-notes \
+            --latest
