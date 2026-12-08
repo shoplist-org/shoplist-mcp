@@ -9,7 +9,7 @@
     "plugins": [
         {
             "name": "shoplist",
-            "source": "./",
+            "source": "./plugins/shoplist",
             "description": "Shopify store and app intelligence: find the stores running any app, see who just installed or dropped it, and research any app's rank, reviews, pricing and momentum.",
             "category": "research",
             "tags": [

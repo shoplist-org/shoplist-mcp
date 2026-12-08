@@ -1,7 +1,7 @@
 {
     "name": "shoplist",
     "displayName": "Shoplist",
-    "version": "2.5.0",
+    "version": "2.5.1",
     "description": "Shopify store and app intelligence: find the stores running any app, see who just installed or dropped it, and research any app's rank, reviews, pricing and momentum.",
     "author": {
         "name": "Shoplist",
@@ -20,7 +20,7 @@
         "market research",
         "ecommerce"
     ],
-    "icon": "./assets/icon.png",
+    "icon": "./.claude-plugin/icon.png",
     "documentationUrl": "https://shoplist.co/docs/mcp-setup",
     "supportUrl": "https://shoplist.co/contact",
     "privacyPolicyUrl": "https://shoplist.co/privacy",

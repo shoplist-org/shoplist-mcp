@@ -41,13 +41,13 @@ jobs:
             exit 0
           fi
           mkdir dist
-          cd skills
+          cd plugins/shoplist/skills
           for skill in */; do
             skill=${skill%/}
-            zip -qr "../dist/$skill.zip" "$skill"
+            zip -qr "$GITHUB_WORKSPACE/dist/$skill.zip" "$skill"
           done
-          zip -qr ../dist/shoplist-skills.zip .
-          cd ../dist
+          zip -qr "$GITHUB_WORKSPACE/dist/shoplist-skills.zip" .
+          cd "$GITHUB_WORKSPACE/dist"
           sha256sum *.zip > SHA256SUMS
           gh release create "$TAG" *.zip SHA256SUMS \
             --target "$GITHUB_SHA" \
