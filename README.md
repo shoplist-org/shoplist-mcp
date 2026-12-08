@@ -185,9 +185,9 @@ Read the [privacy policy](https://shoplist.co/privacy) and the [terms](https://s
 | `plugin.json`, `mcp.json` | The [Agent Plugins](https://agent-plugins.org) manifest and server, read by ChatGPT and Codex, Cursor, VS Code, GitHub Copilot and others |
 | `.claude-plugin/`, `.mcp.json` | The Claude Code plugin and marketplace |
 | `.codex-plugin/`, `.agents/plugins/` | The Codex plugin and marketplace |
-| `scripts/manifest.json` | The one place the name, version, description and server address are written |
+| `.github/plugin/manifest.json` | The one place the name, version, description and server address are written |
 
-Every manifest is generated. To change one, edit `scripts/manifest.json`, then run `node scripts/build.mjs`.
+Every manifest is generated. To change one, edit `.github/plugin/manifest.json`, then run `node .github/plugin/build.mjs`.
 
 ## Support
 
