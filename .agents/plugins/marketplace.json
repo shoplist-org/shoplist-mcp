@@ -1,0 +1,20 @@
+{
+    "name": "shoplist",
+    "interface": {
+        "displayName": "Shoplist"
+    },
+    "plugins": [
+        {
+            "name": "shoplist",
+            "source": {
+                "source": "local",
+                "path": "./"
+            },
+            "policy": {
+                "installation": "AVAILABLE",
+                "authentication": "ON_INSTALL"
+            },
+            "category": "Data & Analytics"
+        }
+    ]
+}

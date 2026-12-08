@@ -1,0 +1,11 @@
+{
+    "mcpServers": {
+        "shoplist": {
+            "type": "http",
+            "url": "https://app.shoplist.co/api/mcp",
+            "oauth": {
+                "scopes": "offline_access stores:read apps:read lists:read contacts:search contacts:reveal usage:read"
+            }
+        }
+    }
+}

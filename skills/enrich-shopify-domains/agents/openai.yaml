@@ -1,0 +1,4 @@
+interface:
+    display_name: 'Enrich store domains'
+    short_description: 'Profiles and detected apps for a list of domains'
+    default_prompt: 'What Shopify apps does allbirds.com use?'

@@ -1,0 +1,4 @@
+interface:
+    display_name: 'Research a Shopify app'
+    short_description: 'Profile, installs, rank and changes for one app'
+    default_prompt: 'How is the Privy app doing on Shopify?'

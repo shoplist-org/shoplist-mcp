@@ -1,0 +1,26 @@
+{
+    "name": "shoplist",
+    "owner": {
+        "name": "Shoplist",
+        "email": "support@shoplist.co",
+        "url": "https://shoplist.co"
+    },
+    "description": "Official Shoplist plugins: Shopify store and app intelligence for AI agents.",
+    "plugins": [
+        {
+            "name": "shoplist",
+            "source": "./",
+            "description": "Shopify store and app intelligence: find the stores running any app, see who just installed or dropped it, and research any app's rank, reviews, pricing and momentum.",
+            "category": "research",
+            "tags": [
+                "shopify",
+                "shopify apps",
+                "stores",
+                "app intelligence",
+                "prospecting",
+                "market research",
+                "ecommerce"
+            ]
+        }
+    ]
+}

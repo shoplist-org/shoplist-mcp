@@ -1,0 +1,4 @@
+interface:
+    display_name: 'Shoplist'
+    short_description: 'Check the connection and see what Shoplist can do'
+    default_prompt: 'Help me get started with Shoplist.'

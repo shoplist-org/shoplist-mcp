@@ -1,0 +1,4 @@
+interface:
+    display_name: 'Shopify App Charts'
+    short_description: 'Weekly charts and App Store category trends'
+    default_prompt: "Show this week's top Shopify app gainers."
