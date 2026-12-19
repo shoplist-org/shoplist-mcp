@@ -175,6 +175,22 @@ Shoplist reads its own dataset of observed stores and apps. Counts are observed 
 - Shoplist sends no email or other outreach and changes nothing on a Shopify store.
 - This plugin runs no code on your machine. It has no hooks, scripts or local servers: only a server address and Markdown skills.
 
+### Where the data comes from
+
+Shoplist builds its own dataset. Its crawlers read merchants' public storefronts, the public Shopify App Store and other public Shopify pages, and record the apps and other signals they find and when they find them. Public websites and third-party data providers add some company and contact details.
+
+- Tools answer from that dataset. No tool crawls a site or calls Shopify when you ask a question.
+- Shoplist does not use merchants' credentials, log in to their stores or read their store admin data.
+- Install and removal trends, store counts and the Shopify App Charts are Shoplist's own analysis. App results also include facts from the public App Store, such as an app's name, description, pricing, images, rating, review count and category rank.
+
+### Business contact data
+
+Two tools return business contacts: `search_shopify_contacts` shows masked previews, and `reveal_contacts` returns the contacts you approve, at most 20 at a time. Both cover only stores your team has unlocked in Shoplist.
+
+- **Where it comes from:** public websites, public Shopify ecosystem pages and third-party data providers. Depending on the source, a record can hold a name, a role, a business email address, a business phone number and a public profile link.
+- **Legal basis:** where laws such as the GDPR or UK GDPR apply, Shoplist relies on its legitimate interest in providing business-to-business intelligence.
+- **How to be removed:** anyone listed can ask for access, correction, removal or opt-out at [shoplist.co/data-request](https://shoplist.co/data-request) or by email to [privacy@shoplist.co](mailto:privacy@shoplist.co). Shoplist keeps a limited suppression record so that removed details do not reappear.
+
 Read the [privacy policy](https://shoplist.co/privacy) and the [terms](https://shoplist.co/terms).
 
 ## What is in this repository
